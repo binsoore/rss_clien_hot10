@@ -1,5 +1,146 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
-<rss version="2.0"><channel><title>clien_hot10</title><link>http://www.clien.net</link><description>RSS_clien_hot10</description><lastBuildDate>Sat, 05 Dec 2026 23:00:52 GMT</lastBuildDate><generator>PyRSS2Gen-1.1.0</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>잭슨황 일대기를 보니까 대단한 사람이네요[10][0]</title><link>https://www.clien.net/service/board/park/19303009</link><description>
+<rss version="2.0"><channel><title>clien_hot10</title><link>http://www.clien.net</link><description>RSS_clien_hot10</description><lastBuildDate>Sun, 06 Dec 2026 00:00:52 GMT</lastBuildDate><generator>PyRSS2Gen-1.1.0</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>기타 AI에게 코딩을 맡길수록 오히려 설계에 더 많은 시간을 쓰게 되었습니다.[10][1]</title><link>https://www.clien.net/service/board/lecture/19302876</link><description>
+ 
+ 
+  &lt;p&gt;※ 개인적인 개발 경험과 생각을 바탕으로 AI의 도움을 받아 정리한 글입니다.&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+  &lt;p&gt;저는 개발을 본업으로 하는 사람은 아닙니다. 임상병리사로 근무하면서 실제 업무에 필요한 프로그램을 개발하고 운영하고 있습니다.&lt;/p&gt;
+  &lt;p&gt;AI를 활용해 개발하다 보니 어느 순간부터 제 작업 방식이 이전과 상당히 달라졌다는 것을 느꼈습니다.&lt;/p&gt;
+  &lt;p&gt;처음에는 크게 의식하지 못했는데, 최근 그 이유를 되짚어 보면서 나름대로 정리된 생각이 있어 공유해 봅니다.&lt;/p&gt;
+  &lt;h2&gt;1. AI에 구현을 위임하면서 잃어버린 것&lt;/h2&gt;
+  &lt;p&gt;예전에는 AI와 함께 직접 코딩을 진행했습니다.&lt;/p&gt;
+  &lt;p&gt;코드를 작성하면서 자연스럽게 함수의 위치, 데이터의 흐름, 모듈 간의 관계를 파악할 수 있었습니다.&lt;/p&gt;
+  &lt;p&gt;'이 함수가 여기 있구나.'&lt;br/&gt;
+    '이 데이터를 여기서 받아서 저쪽으로 넘기는구나.'&lt;/p&gt;
+  &lt;p&gt;코딩 과정 자체가 시스템에 대한 이해와 어느 정도의 자가 리뷰를 겸하고 있었던 셈입니다.&lt;/p&gt;
+  &lt;p&gt;하지만 AI의 성능이 좋아지고 구현 자체를 위임하기 시작하면서 상황이 달라졌습니다.&lt;/p&gt;
+  &lt;p&gt;구현은 빨라졌지만, 완성된 코드를 읽고 이해하는 데 오히려 많은 시간이 필요해졌습니다.&lt;/p&gt;
+  &lt;p&gt;기존에는 구현 과정에서 자연스럽게 얻었던 이해도를 구현 이후의 코드 리뷰 과정에서 확보해야 했기 때문입니다.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;코드 생성 비용은 감소했지만 코드 이해 비용까지 같은 비율로 감소한 것은 아니었습니다.&lt;/strong&gt;&lt;/p&gt;
+  &lt;h2&gt;2. 사전 조사와 설계를 강화하게 된 이유&lt;/h2&gt;
+  &lt;p&gt;이러한 문제를 경험하면서 점차 구현 이전의 조사와 설계에 더 많은 시간을 투자하게 되었습니다.&lt;/p&gt;
+  &lt;p&gt;현재는 작업의 규모와 위험도에 따라 다음과 같은 사항을 사전에 검토합니다.&lt;/p&gt;
+  &lt;ul&gt;
+   &lt;li&gt;
+    &lt;p&gt;기존 시스템의 구조와 데이터 흐름&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;실제 결함과 잠재적인 위험의 구분&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;변경이 필요한 이유와 기대 효과&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;기존 기능에 미치는 영향&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;구현 범위와 변경하지 않을 영역&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;업무 정책 및 예외 처리 기준&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;구현 후 검증해야 할 조건&lt;/p&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p&gt;이 과정에서는 가급적 코드 수정 없이 읽기 전용 조사부터 진행합니다.&lt;/p&gt;
+  &lt;p&gt;조사 결과에 따라 처음 생각했던 구현 방향을 변경하기도 하고, 기대 효과가 적다면 작업 자체를 보류하기도 합니다.&lt;/p&gt;
+  &lt;p&gt;구현할 수 있다는 사실이 반드시 구현해야 한다는 의미는 아니기 때문입니다.&lt;/p&gt;
+  &lt;h2&gt;3. ChatGPT와 Codex를 분리해서 사용하는 이유&lt;/h2&gt;
+  &lt;p&gt;저는 주로 ChatGPT에서 조사 방향과 설계를 논의하고, 정리된 작업 지시를 Codex로 전달하는 방식을 사용합니다.&lt;/p&gt;
+  &lt;p&gt;대략적인 작업 흐름은 다음과 같습니다.&lt;/p&gt;
+  &lt;ol start="1"&gt;
+   &lt;li&gt;
+    &lt;p&gt;ChatGPT에서 문제 정의 및 조사 방향 설정&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;Codex에서 읽기 전용 조사&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;조사 결과를 ChatGPT에서 검토&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;설계 및 구현 범위 확정&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;Codex에 구현 지시&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;구현 결과 검토 및 테스트&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;최종 확인 후 병합 및 배포&lt;/p&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;p&gt;두 환경을 오가는 과정이 다소 번거로울 수도 있습니다.&lt;/p&gt;
+  &lt;p&gt;하지만 설계 과정에서는 여러 가능성을 자유롭게 검토하고, 잘못된 가설을 폐기하거나 구현 자체를 취소할 수도 있어야 한다고 생각합니다.&lt;/p&gt;
+  &lt;p&gt;실제 코드를 수정할 수 있는 환경에서 이러한 논의를 진행하다 보면, 아직 검토 중인 아이디어를 확정된 요구사항으로 해석해 구현에 착수할 가능성도 있기 때문입니다.&lt;/p&gt;
+  &lt;p&gt;물론 환경을 분리하는 것만으로 완벽한 안전성을 확보할 수는 없습니다. 작업 권한과 범위에 대한 명확한 제한도 필요합니다.&lt;/p&gt;
+  &lt;p&gt;결과적으로 저는 판단과 실행을 분리하고, 그 사이에 의도적인 검토 절차를 두고 있는 셈입니다.&lt;/p&gt;
+  &lt;h2&gt;4. 사전 조사 자료는 미래의 유지보수 자료이기도 합니다&lt;/h2&gt;
+  &lt;p&gt;사전 조사와 설계를 강화하면서 체감한 또 다른 장점은 구현 이후 문제 발생 시 원인 분석이 수월해졌다는 것입니다.&lt;/p&gt;
+  &lt;ul&gt;
+   &lt;li&gt;
+    &lt;p&gt;사전 조사: 기존에는 어떻게 동작했는가?&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;설계: 변경 후에는 어떻게 동작해야 하는가?&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;구현: 실제로 어떻게 작성되었는가?&lt;/p&gt;&lt;/li&gt;
+   &lt;li&gt;
+    &lt;p&gt;테스트: 실제로 어떻게 동작하는가?&lt;/p&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p&gt;각각의 비교 기준이 존재하기 때문에 문제가 발생했을 때 처음부터 모든 것을 다시 분석할 필요가 줄어듭니다.&lt;/p&gt;
+  &lt;p&gt;구현 오류인지, 설계상의 누락인지, 기존 정책의 문제인지 구분하기도 쉬워집니다.&lt;/p&gt;
+  &lt;p&gt;AI에게 재조사를 요청할 때도 명확한 근거를 제공할 수 있습니다.&lt;/p&gt;
+  &lt;p&gt;현재 구현된 코드만을 기준으로 판단하면 잘못 구현된 로직까지 정상적인 정책으로 해석할 수 있지만, 기존 조사 자료와 설계 근거가 있다면 이를 비교할 수 있기 때문입니다.&lt;/p&gt;
+  &lt;p&gt;사전 조사와 설계에 투자한 시간이 미래의 유지보수 비용을 줄이는 역할도 하는 것입니다.&lt;/p&gt;
+  &lt;h2&gt;5. 테스트 코드가 모든 것을 해결해 주지는 않습니다&lt;/h2&gt;
+  &lt;p&gt;AI에게 구현을 위임할수록 테스트 코드의 중요성도 커진다고 생각합니다.&lt;/p&gt;
+  &lt;p&gt;다만 테스트가 통과했다는 사실만으로 모든 것이 검증되었다고 생각하지는 않습니다.&lt;/p&gt;
+  &lt;p&gt;구현 코드와 테스트 코드가 동일한 잘못된 전제를 공유할 수도 있고, 기능적으로 정상 동작하더라도 내부 구조가 비효율적일 수 있기 때문입니다.&lt;/p&gt;
+  &lt;p&gt;따라서 테스트의 개수뿐 아니라 무엇을 검증하고 있으며 어떤 부분이 검증되지 않았는지도 중요하게 생각합니다.&lt;/p&gt;
+  &lt;p&gt;코드 리뷰와 테스트는 서로를 완전히 대체하는 것이 아니라 보완하는 관계라고 생각합니다.&lt;/p&gt;
+  &lt;h2&gt;6. 모든 작업을 복잡하게 진행할 필요는 없습니다&lt;/h2&gt;
+  &lt;p&gt;물론 모든 작업에 이러한 절차를 동일하게 적용하는 것은 오히려 비효율적일 수 있습니다.&lt;/p&gt;
+  &lt;p&gt;단순한 정렬 조건 변경과 데이터 무결성에 영향을 미치는 트랜잭션 구조 변경에 동일한 수준의 조사와 설계를 요구할 필요는 없습니다.&lt;/p&gt;
+  &lt;p&gt;닭을 잡는 데 굳이 소 잡는 칼을 사용할 필요는 없으니까요.&lt;/p&gt;
+  &lt;p&gt;문제의 규모와 위험도에 따라 조사, 설계, 구현 및 검증의 수준을 조절하는 것 역시 숙련도의 일부라고 생각합니다.&lt;/p&gt;
+  &lt;p&gt;최근에는 새로운 기능을 추가하는 것보다 기존 구조를 활용해 최소한의 수정으로 최대한의 효과를 얻는 방향에 더 관심을 두고 있습니다.&lt;/p&gt;
+  &lt;p&gt;AI 덕분에 구현 비용이 낮아졌다고 해서 구현된 기능의 유지보수 비용까지 사라지는 것은 아니기 때문입니다.&lt;/p&gt;
+  &lt;h2&gt;7. AI가 절약해 준 시간을 어디에 사용할 것인가&lt;/h2&gt;
+  &lt;p&gt;AI를 활용하면 코드 작성 시간을 상당히 줄일 수 있습니다.&lt;/p&gt;
+  &lt;p&gt;하지만 그 시간을 모두 개발 기간 단축에 사용하는 것이 반드시 최선이라고 생각하지는 않습니다.&lt;/p&gt;
+  &lt;p&gt;절약된 시간의 일부를 사전 조사, 설계, 코드 리뷰, 테스트에 다시 투자하는 것도 좋은 선택이라고 생각합니다.&lt;/p&gt;
+  &lt;p&gt;구현 속도가 빨라진 만큼 요구사항을 무리하게 확대하거나 검증 시간을 줄인다면, 결국 미래의 유지보수 부담으로 돌아올 수도 있기 때문입니다.&lt;/p&gt;
+  &lt;p&gt;중요한 것은 얼마나 많은 코드를 빠르게 생성했느냐가 아니라, 얼마나 안정적으로 관리할 수 있는 시스템을 만들었느냐가 아닐까 싶습니다.&lt;/p&gt;
+  &lt;h2&gt;마치며&lt;/h2&gt;
+  &lt;p&gt;처음부터 이러한 개발 방식을 의도적으로 정립했던 것은 아닙니다.&lt;/p&gt;
+  &lt;p&gt;실제 업무용 프로그램을 개발하고 운영하면서 문제를 경험하고, 그 문제를 해결하기 위해 작업 방식을 조금씩 변경하다 보니 현재의 방식에 도달했습니다.&lt;/p&gt;
+  &lt;p&gt;물론 이 방식이 모든 개발자와 모든 프로젝트에 적합하다고 생각하지는 않습니다. 저 역시 앞으로의 경험에 따라 작업 방식이 또 달라질 수 있을 것입니다.&lt;/p&gt;
+  &lt;p&gt;다만 현재 제가 추구하는 개발 방향을 정리하면 다음과 같습니다.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;충분히 이해하고 설계하되 필요한 만큼만 구현하고, 검증 가능한 근거를 남기며 장기적인 통제력을 유지하는 것.&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;그리고 AI를 활용하는 데 있어서는 한 가지 원칙을 중요하게 생각합니다.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;구현은 위임하되 판단과 책임은 위임하지 않는다.&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;다른 분들은 AI의 발전에 따라 기존 개발 방식이 어떻게 달라지셨는지도 궁금합니다.&lt;/p&gt;
+ 
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/lecture/19302876</guid><pubDate>Sat, 05 Dec 2026 16:01:45 GMT</pubDate></item><item><title>리플리증후군 때려잡던 과거의 한준호[2][5]</title><link>https://www.clien.net/service/board/park/19303030</link><description>
+ 
+ 
+  &lt;p&gt;&lt;/p&gt;
+  &lt;p class="video"&gt;&lt;iframe allowfullscreen="" frameborder="0" height="360" src="https://www.youtube.com/embed/yEpqOkLrBME" width="640"&gt;&lt;/iframe&gt;&lt;/p&gt;
+  &lt;br/&gt;
+  &lt;br/&gt;
+   그렇군요 
+  &lt;p&gt;&lt;/p&gt;
+ 
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19303030</guid><pubDate>Sat, 05 Dec 2026 23:26:28 GMT</pubDate></item><item><title>원태인이 이렇게 로열티 보여줄 줄이야..[10][0]</title><link>https://www.clien.net/service/board/park/19303018</link><description>
+ 
+ 
+  &lt;p&gt;&lt;a href="https://naver.me/GsBtsgrc" ori-url="https://naver.me/GsBtsgrc" rel="nofollow ugc noopener noreferrer" target="_blank"&gt;https://naver.me/GsBtsgrc&lt;/a&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+  &lt;p&gt;NC가 4/220, 기아가 4/240(옵션 포함) 제안했는데&lt;/p&gt;
+  &lt;p&gt;그거 다 거절하고 4년 190억대 중반에 계약한다 하네요.&lt;/p&gt;
+  &lt;p&gt;그리고 썰로는 본인한테 못 준 돈은 김지찬 잡는데 쓰라고 ㅋㅋ..&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+  &lt;p&gt;아무튼 내일 오전에 오피셜 낸다는데, 정말 그저 고마울 뿐입니다..&lt;/p&gt;
+  &lt;p&gt;원까지 나갔으면 내년에 야구 볼 맛이 안날 뻔 했어요&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+ 
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19303018</guid><pubDate>Sat, 05 Dec 2026 22:59:46 GMT</pubDate></item><item><title>원태인 삼성 잔류 결정[10][1]</title><link>https://www.clien.net/service/board/park/19302987</link><description>
+ 
+ 
+  &lt;p&gt;&lt;a href="https://m.sports.naver.com/kbaseball/article/311/0002087371" rel="nofollow ugc noopener noreferrer" target="_blank"&gt;https://m.sports.naver.com/kbaseball/article/311/0002087371&lt;/a&gt;&lt;/p&gt;
+  &lt;p&gt;.&lt;/p&gt;
+  &lt;p&gt;.&lt;/p&gt;
+  &lt;p&gt;삼성으로서는 천만 다행이군요.팀에서도 더 좋은 대우 해주시길.&lt;/p&gt;
+ 
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302987</guid><pubDate>Sat, 05 Dec 2026 20:55:09 GMT</pubDate></item><item><title>잭슨황 일대기를 보니까 대단한 사람이네요[15][0]</title><link>https://www.clien.net/service/board/park/19303009</link><description>
  
  
   &lt;p&gt;지금은 청문회에서 망신을 당하고 있지만 &lt;/p&gt;
@@ -9,7 +150,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;꾸몄는지 ? 미국이 만든것 아니라 잭슨황이니까 한것네요 &lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19303009</guid><pubDate>Sat, 05 Dec 2026 22:29:41 GMT</pubDate></item><item><title>이재명, 김용남 때랑 비슷한 패턴[27][6]</title><link>https://www.clien.net/service/board/park/19303007</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19303009</guid><pubDate>Sat, 05 Dec 2026 22:29:41 GMT</pubDate></item><item><title>이재명, 김용남 때랑 비슷한 패턴[27][8]</title><link>https://www.clien.net/service/board/park/19303007</link><description>
  
  
   &lt;p&gt;또 시작이네, 그런 느낌&lt;/p&gt;
@@ -23,7 +164,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19303007</guid><pubDate>Sat, 05 Dec 2026 22:23:17 GMT</pubDate></item><item><title>한준호 위원 솔직히 학력 약간 숨긴게 죄인가?[20][1]</title><link>https://www.clien.net/service/board/park/19303005</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19303007</guid><pubDate>Sat, 05 Dec 2026 22:23:17 GMT</pubDate></item><item><title>한준호 위원 솔직히 학력 약간 숨긴게 죄인가?[31][1]</title><link>https://www.clien.net/service/board/park/19303005</link><description>
  
  
   &lt;p&gt;보통 사람들 통상 그렇게 하는데&lt;/p&gt;
@@ -33,7 +174,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;별 다른 흠이 없나보다 생각이 듬&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19303005</guid><pubDate>Sat, 05 Dec 2026 22:18:33 GMT</pubDate></item><item><title>일론 머스크, '6~12개월 안에 시각장애인은 앞을 볼수 있을것'[13][5]</title><link>https://www.clien.net/service/board/park/19302999</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19303005</guid><pubDate>Sat, 05 Dec 2026 22:18:33 GMT</pubDate></item><item><title>일론 머스크, '6~12개월 안에 시각장애인은 앞을 볼수 있을것'[18][7]</title><link>https://www.clien.net/service/board/park/19302999</link><description>
  
  
   &lt;p&gt;&lt;img alt="스크린샷 2026-12-05 215348.png" class="fr-dib fr-fil" data-file-sn="15877899" data-gif="false" data-img-height="714" data-img-width="642" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15877899/55157eab057f3.png?scale=width:740"/&gt;&lt;/p&gt;
@@ -62,7 +203,7 @@
   &lt;p&gt;율리우스 카이사르, 알렉산더 대왕, 크라수스, 나폴레옹을 얘기하듯이&lt;/p&gt;
   &lt;p&gt;수백년후 사람들이 일론 머스크를 배우게 될것 같습니다&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302999</guid><pubDate>Sat, 05 Dec 2026 21:59:22 GMT</pubDate></item><item><title>이야기 이것이 무엇일까요[10][0]</title><link>https://www.clien.net/service/board/cm_car/19302943</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302999</guid><pubDate>Sat, 05 Dec 2026 21:59:22 GMT</pubDate></item><item><title>이야기 이것이 무엇일까요[11][0]</title><link>https://www.clien.net/service/board/cm_car/19302943</link><description>
  
  
   &lt;p&gt;&lt;img alt="20261204_191032.jpg" class="fr-dib fr-fil full" data-file-sn="15877834" data-gif="false" data-img-height="1546" data-img-width="2746" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15877834/545571bd11c69.jpg?scale=width:740"/&gt;&lt;/p&gt;
@@ -104,7 +245,7 @@
   &lt;p&gt;cc3로 바꿨는데 먼가 차를 새차로 바꾼느낌? &lt;/p&gt;
   &lt;p&gt;썩은 타이어를 타다 바꿔서 그런지 조향감과 주행감이 너무 좋더라구요&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/cm_car/19302803</guid><pubDate>Sat, 05 Dec 2026 11:49:20 GMT</pubDate></item><item><title>와~ 어느하나 거를 타선이 없네요[20][9]</title><link>https://www.clien.net/service/board/park/19302985</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/cm_car/19302803</guid><pubDate>Sat, 05 Dec 2026 11:49:20 GMT</pubDate></item><item><title>와~ 어느하나 거를 타선이 없네요[21][9]</title><link>https://www.clien.net/service/board/park/19302985</link><description>
  
  
   &lt;p&gt;제 개인적인 생각으로는&lt;/p&gt;
@@ -240,7 +381,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;도찐개찐 인듯 합니다.&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302959</guid><pubDate>Sat, 05 Dec 2026 19:09:52 GMT</pubDate></item><item><title>한준호가 노숙하고 신문배달한건 사실일까요?[9][5]</title><link>https://www.clien.net/service/board/park/19302944</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302959</guid><pubDate>Sat, 05 Dec 2026 19:09:52 GMT</pubDate></item><item><title>한준호가 노숙하고 신문배달한건 사실일까요?[9][6]</title><link>https://www.clien.net/service/board/park/19302944</link><description>
  
  
   &lt;p&gt;&lt;a href="https://m.sedaily.com/article/12266808" rel="nofollow ugc noopener noreferrer" target="_blank"&gt;https://m.sedaily.com/article/12266808&lt;/a&gt;&lt;/p&gt;
@@ -297,7 +438,7 @@
   &lt;p&gt;&lt;img alt="스크린샷 2026-12-05 181347.png" class="fr-dib fr-fil" data-file-sn="15877830" data-gif="false" data-img-height="1100" data-img-width="652" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15877830/5441d20975fd2.png?scale=width:740"/&gt;&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/cm_car/19302936</guid><pubDate>Sat, 05 Dec 2026 19:16:45 GMT</pubDate></item><item><title>이야기 혼다의 마지막 인사[11][0]</title><link>https://www.clien.net/service/board/cm_car/19302879</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/cm_car/19302936</guid><pubDate>Sat, 05 Dec 2026 19:16:45 GMT</pubDate></item><item><title>이야기 혼다의 마지막 인사[12][0]</title><link>https://www.clien.net/service/board/cm_car/19302879</link><description>
  
  
   &lt;p&gt;스바루도 가고~&lt;/p&gt;
@@ -313,7 +454,7 @@
   &lt;p&gt;A/S와 부품공급 기간은 의무적으로 8년이기 때문에 서비스센터는 그대로 유지하는 방안을 검토하고 있다. 혼다코리아 직원 90명 중 자동차 관련 직무를 수행하는 직원은 20~30명 내외로, 이들은 추후 직무 전환이 이루어질 예정이다.&lt;/p&gt;
   &lt;p&gt;라는군요&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/cm_car/19302879</guid><pubDate>Sat, 05 Dec 2026 15:15:02 GMT</pubDate></item><item><title>벤츠 사고 후회하는 아재[29][0]</title><link>https://www.clien.net/service/board/park/19302979</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/cm_car/19302879</guid><pubDate>Sat, 05 Dec 2026 15:15:02 GMT</pubDate></item><item><title>벤츠 사고 후회하는 아재[33][0]</title><link>https://www.clien.net/service/board/park/19302979</link><description>
  
  
   &lt;p&gt;&lt;img alt="17964483544240.jpeg" class="fr-dib fr-fil" data-file-sn="15877865" data-gif="false" data-img-height="2281" data-img-width="600" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15877865/54a51a7b4d498.jpeg?scale=width:740"/&gt;&lt;/p&gt;
@@ -329,12 +470,12 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;이런 사례 볼 때마다 참 신기합니다. &lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302977</guid><pubDate>Sat, 05 Dec 2026 20:19:28 GMT</pubDate></item><item><title>한준호 한건 또 터짐…[39][43]</title><link>https://www.clien.net/service/board/park/19302976</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302977</guid><pubDate>Sat, 05 Dec 2026 20:19:28 GMT</pubDate></item><item><title>한준호 한건 또 터짐…[48][47]</title><link>https://www.clien.net/service/board/park/19302976</link><description>
  
  
   &lt;p&gt;거짓말이 그냥 일상이었나 싶네요&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302976</guid><pubDate>Sat, 05 Dec 2026 20:15:21 GMT</pubDate></item><item><title>로지텍이 스위스 회사인걸 오늘 알았어요[17][3]</title><link>https://www.clien.net/service/board/park/19302974</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302976</guid><pubDate>Sat, 05 Dec 2026 20:15:21 GMT</pubDate></item><item><title>로지텍이 스위스 회사인걸 오늘 알았어요[18][3]</title><link>https://www.clien.net/service/board/park/19302974</link><description>
  
  
   &lt;p&gt;로지텍이 너무 국가색이 없어서&lt;/p&gt;
@@ -349,7 +490,7 @@
   &lt;p&gt;그들 입장에서 적군(민주당)이 알아서 다 낙마 시켜줌~&lt;/p&gt;
   &lt;p&gt;국힘입장에서 AI 정치  대단합니다^^&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302968</guid><pubDate>Sat, 05 Dec 2026 19:56:32 GMT</pubDate></item><item><title>주말 되니 조용하네요 펨코것들[10][9]</title><link>https://www.clien.net/service/board/park/19302967</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302968</guid><pubDate>Sat, 05 Dec 2026 19:56:32 GMT</pubDate></item><item><title>주말 되니 조용하네요 펨코것들[10][10]</title><link>https://www.clien.net/service/board/park/19302967</link><description>
  
  
   &lt;p&gt;진보 지지자 끼리 징징거리는 것도  머리아픈데&lt;/p&gt;
@@ -366,12 +507,12 @@
   &lt;p&gt;&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302953</guid><pubDate>Sat, 05 Dec 2026 19:16:20 GMT</pubDate></item><item><title>강선우 겪고도 한준호 임명 밀어부쳐야 한다고 하시는 분들은[11][6]</title><link>https://www.clien.net/service/board/park/19302950</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302953</guid><pubDate>Sat, 05 Dec 2026 19:16:20 GMT</pubDate></item><item><title>강선우 겪고도 한준호 임명 밀어부쳐야 한다고 하시는 분들은[13][7]</title><link>https://www.clien.net/service/board/park/19302950</link><description>
  
  
   &lt;p&gt;학습 능력을 AI에게 다 빼앗기신 모양인가요...&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302950</guid><pubDate>Sat, 05 Dec 2026 18:52:38 GMT</pubDate></item><item><title>돈값하는 테슬라 fsd[12][2]</title><link>https://www.clien.net/service/board/park/19302942</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302950</guid><pubDate>Sat, 05 Dec 2026 18:52:38 GMT</pubDate></item><item><title>돈값하는 테슬라 fsd[13][2]</title><link>https://www.clien.net/service/board/park/19302942</link><description>
  
  
   &lt;p&gt;중국 버전입니다. &lt;/p&gt;
@@ -382,7 +523,7 @@
   &lt;p class="video"&gt;&lt;iframe allowfullscreen="" frameborder="0" height="360" src="https://www.youtube.com/embed/r16AUwGA65E" width="640"&gt;&lt;/iframe&gt;&lt;/p&gt;
   &lt;p&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302942</guid><pubDate>Sat, 05 Dec 2026 18:53:10 GMT</pubDate></item><item><title>한준호를 행안부 장관으로 임명을 강행하는 이유는 별것 없습니다.[70][37]</title><link>https://www.clien.net/service/board/park/19302956</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302942</guid><pubDate>Sat, 05 Dec 2026 18:53:10 GMT</pubDate></item><item><title>한준호를 행안부 장관으로 임명을 강행하는 이유는 별것 없습니다.[71][41]</title><link>https://www.clien.net/service/board/park/19302956</link><description>
  
  
   &lt;p&gt;이재명은 그냥 자기가 시키는대로 따라줄 꼭두각시 행안부 장관이 필요할 뿐입니다.&lt;br/&gt;
@@ -394,7 +535,7 @@
   &lt;p&gt;이런 종류의 인사권 행사는 소인배가 권력을 유지하는 방법으로 &lt;/p&gt;
   &lt;p&gt;아주 오래된 수법입니다.&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302956</guid><pubDate>Sat, 05 Dec 2026 18:56:28 GMT</pubDate></item><item><title>요새 클리앙 분위기에 대해.[23][36]</title><link>https://www.clien.net/service/board/park/19302955</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302956</guid><pubDate>Sat, 05 Dec 2026 18:56:28 GMT</pubDate></item><item><title>요새 클리앙 분위기에 대해.[24][37]</title><link>https://www.clien.net/service/board/park/19302955</link><description>
  
  
   &lt;p&gt; 요즘 이곳의 분위기를 보면서 참 많은 생각이 듭니다.&lt;/p&gt;
@@ -422,7 +563,7 @@
   &lt;p&gt;요샌 클리앙을 하는게 보여지고 싶지 않을 정도입니다.&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302955</guid><pubDate>Sat, 05 Dec 2026 19:02:54 GMT</pubDate></item><item><title>전 국민 무료 '모두의 AI' 15일 출시[22][2]</title><link>https://www.clien.net/service/board/park/19302932</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302955</guid><pubDate>Sat, 05 Dec 2026 19:02:54 GMT</pubDate></item><item><title>전 국민 무료 '모두의 AI' 15일 출시[23][2]</title><link>https://www.clien.net/service/board/park/19302932</link><description>
  
  
   &lt;p&gt;&lt;img alt="11.webp" class="fr-dib fr-fil full" data-file-sn="15877824" data-gif="false" data-img-height="340" data-img-width="920" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15877824/5427fd6ca6434.webp?scale=width:740"/&gt;&lt;/p&gt;
@@ -431,7 +572,7 @@
   &lt;p&gt;거대 빅테크들의 돈싸움은 맞지만 그렇다고 손 놓고 있을 순 없고.. &lt;/p&gt;
   &lt;p&gt;저예산 저인력으로 만들 수 있는 퀄리티는 한계가 있을꺼고.. 참 계륵입니다&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302932</guid><pubDate>Sat, 05 Dec 2026 18:12:17 GMT</pubDate></item><item><title>밀리면 끝이라는 정치적 똥고집이 문제에요[36][24]</title><link>https://www.clien.net/service/board/park/19302930</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302932</guid><pubDate>Sat, 05 Dec 2026 18:12:17 GMT</pubDate></item><item><title>밀리면 끝이라는 정치적 똥고집이 문제에요[36][25]</title><link>https://www.clien.net/service/board/park/19302930</link><description>
  
  
   &lt;p&gt;그간 몇몇 무리한 인사들이 인사청문회를 통과 못하고 낙마했죠&lt;/p&gt;
@@ -535,7 +676,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;결국 도덕성이나 실력 검증보다 정치적 계산이 앞선 무리한 강행으로 이어질 가능성이 크다고 봅니다&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302925</guid><pubDate>Sat, 05 Dec 2026 17:19:12 GMT</pubDate></item><item><title>한준호 전문대 학력 들통난 계기[18][27]</title><link>https://www.clien.net/service/board/park/19302922</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302925</guid><pubDate>Sat, 05 Dec 2026 17:19:12 GMT</pubDate></item><item><title>한준호 전문대 학력 들통난 계기[18][28]</title><link>https://www.clien.net/service/board/park/19302922</link><description>
  
  
   &lt;p&gt;지난 1일, 그러니까 사흘 전에 한 후보 측한테 이렇게 물었어요. &lt;u&gt;1995년 수능을 쳐 1996년 연세대에 입학한 게 맞느냐, 이후 대학 생활과 경제활동을 병행한 게 맞느냐, 그랬더니 그다음 날 "후보자는 신촌캠퍼스 통학 및 방학 기간을 활용해 근로 활동을 했다", 이런 답변이 왔습니다.&lt;/u&gt; 그때까지만 해도 전문대 이력이나 연세대 원주 캠퍼스 편입학 같은 설명은 없었습니다. 이런 와중에 저희 취재진이 &lt;strong&gt;법원 결정문&lt;/strong&gt; 하나를 입수했습니다. 한 후보자 가족과 관련된 건데, 내용을 자세히 설명드릴 수는 없지만, 이 결정문에 한 후보자에 대해서 '전문대 졸업하고 연세대학교 수학과 편입학', 이런 문구가 나옵니다. 그래서 저희가 거듭해서 한 후보자 측과 연세대 등에도 질의를 했는데요. 어제 갑자기 자료를 내서 원광보건대를 졸업하고 연세대에 편입학했다는 내용을 공개하면서 사과한 겁니다.&lt;/p&gt;
@@ -568,7 +709,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;아직도 믿으시나요?&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302898</guid><pubDate>Sat, 05 Dec 2026 15:36:17 GMT</pubDate></item><item><title>갤럽nbs 공신력높은 여조에서 40%이상 지지율을 유지하고 있는 이재명정부...[20][6]</title><link>https://www.clien.net/service/board/park/19302916</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302898</guid><pubDate>Sat, 05 Dec 2026 15:36:17 GMT</pubDate></item><item><title>갤럽nbs 공신력높은 여조에서 40%이상 지지율을 유지하고 있는 이재명정부...[22][6]</title><link>https://www.clien.net/service/board/park/19302916</link><description>
  
  
   &lt;p&gt;지금이대로 가면 내년엔 50% 정도로 안착할것 같습니다&lt;/p&gt;
@@ -601,7 +742,7 @@
   &lt;p&gt;두번씩이나 대선기회를 준 우리의 잘못입니다.&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302913</guid><pubDate>Sat, 05 Dec 2026 16:26:21 GMT</pubDate></item><item><title>한준호 인종 차별 발언 해외 뜨고 있군요[33][24]</title><link>https://www.clien.net/service/board/park/19302910</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302913</guid><pubDate>Sat, 05 Dec 2026 16:26:21 GMT</pubDate></item><item><title>한준호 인종 차별 발언 해외 뜨고 있군요[35][24]</title><link>https://www.clien.net/service/board/park/19302910</link><description>
  
  
   &lt;p&gt;점점 난리나고 있네요 &lt;/p&gt;
@@ -685,58 +826,4 @@
  
   &lt;p&gt;2년 후면 현재 수준은 하겠다네요...&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302877</guid><pubDate>Sat, 05 Dec 2026 14:38:44 GMT</pubDate></item><item><title>이재명이 점점 윤석렬화 되가는거 같네요.[23][26]</title><link>https://www.clien.net/service/board/park/19302883</link><description>
- 
- 
-  &lt;p&gt;윤석렬은 사실 극우가 세운 꼭두각시 였습니다. &lt;/p&gt;
-  &lt;p&gt;지들말 잘 들으라고 세운 꼭두각시 였는데,&lt;/p&gt;
-  &lt;p&gt;지가 왕이 되려고 하다 쫒겨 났죠.&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;이재명도 민주진영이 세운 사실 꼭두각시 입니다.&lt;/p&gt;
-  &lt;p&gt;머슴으로 일하라고 뽑아 논거죠.&lt;/p&gt;
-  &lt;p&gt;뭐 일은 윤석렬보단 잘하는데,&lt;/p&gt;
-  &lt;p&gt;왕이 되려고 하는거 같습니다.&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;자기를 지지해준 사람들에게 극좌가 뭡니까 극좌가&lt;/p&gt;
-  &lt;p&gt;극우가 맨날 하던 발언 아닙니까.&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;민주당은 아무래도 2개로 쪼개져야 할거 같습니다.&lt;/p&gt;
-  &lt;p&gt;이재명 라인과는 같이 가기 어려워 보이네요.&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;극좌가 뭡니까 극좌가, 극우가 하는 단어를 쓰다니&lt;/p&gt;
-  &lt;p&gt;일베하는 대통령 맞나 봅니다.&lt;/p&gt;
- 
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302883</guid><pubDate>Sat, 05 Dec 2026 14:46:03 GMT</pubDate></item><item><title>이재명 대통령 좀 짜치긴 하네요.[13][1]</title><link>https://www.clien.net/service/board/park/19302880</link><description>
- 
- 
-  &lt;p&gt;유시민은 자기 밥벌이 하러 나온거고,&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;뭔 말을 하던 응~너는 짖어라~로 반응하면 될텐데&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;알아서 장작을 계속 넣어준다고 할까요?&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;불씨 꺼뜨리면 호되게 혼나는 며느리도 아니고요..&lt;/p&gt;
- 
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302880</guid><pubDate>Sat, 05 Dec 2026 14:40:21 GMT</pubDate></item><item><title>이재명 오늘 발언은 좀 선을 넘는거 같네요.[25][31]</title><link>https://www.clien.net/service/board/park/19302875</link><description>
- 
- 
-  &lt;p&gt;극우선동은 독재추종하는거고요. 대한민국에 어마어마하게 많은 콘크리트 세력입니다.&lt;/p&gt;
-  &lt;p&gt;극좌선동은 공산주의인데, &lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;대한민국에 극좌가 있어요?&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;참고로 민주진영을 극좌라고 말씀하신다면 극우 맞습니다.&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;오늘 이재명씨 발언은 좀 선을 쎄게 넘었네요.&lt;/p&gt;
-  &lt;p&gt;트럼프 마가나 할법한 발언입니다.&lt;/p&gt;
- 
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302875</guid><pubDate>Sat, 05 Dec 2026 14:31:42 GMT</pubDate></item><item><title>반명 세력들도 이제는 반명 타령만 할 게 아닙니다.[14][3]</title><link>https://www.clien.net/service/board/park/19302874</link><description>
- 
- 
-  &lt;p&gt; 좀 구체적인 정치적 행보를 보여줬으면 좋겠습니다.&lt;/p&gt;
-  &lt;p&gt;자기들끼리 모여서 당을 만들든, 조국혁신당으로 가든, 국민의힘으로 가든 자신들의 정치적 소신에 맞게 행동하면 될 일 아닌가요?&lt;/p&gt;
-  &lt;p&gt;이재명을 반대하는 것 외에 자신들이 추구하는 정치적 가치와 비전은 대체 무엇인지 궁금합니다.&lt;/p&gt;
-  &lt;p&gt;반대하는 것도 정치적 소신일 수 있지만, 반대만으로 정치적 역량이 증명되는 것은 아니죠. &lt;/p&gt;
-  &lt;p&gt;그 정도로 자신들의 주장에 확신이 있다면 독자적인 정치 세력을 구축해서 국민들의 평가를 받아봤으면 좋겠습니다.&lt;/p&gt;
- 
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302874</guid><pubDate>Sat, 05 Dec 2026 14:26:39 GMT</pubDate></item></channel></rss>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19302877</guid><pubDate>Sat, 05 Dec 2026 14:38:44 GMT</pubDate></item></channel></rss>
