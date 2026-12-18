@@ -1,5 +1,72 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
-<rss version="2.0"><channel><title>clien_hot10</title><link>http://www.clien.net</link><description>RSS_clien_hot10</description><lastBuildDate>Sat, 19 Dec 2026 05:00:52 GMT</lastBuildDate><generator>PyRSS2Gen-1.1.0</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>요즘 국장이 좀 차분해진 느낌입니다[10][0]</title><link>https://www.clien.net/service/board/park/19310764</link><description>
+<rss version="2.0"><channel><title>clien_hot10</title><link>http://www.clien.net</link><description>RSS_clien_hot10</description><lastBuildDate>Sat, 19 Dec 2026 06:00:54 GMT</lastBuildDate><generator>PyRSS2Gen-1.1.0</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>기타 전자기기 AI로 투야 커튼 모터 펌웨어 새로 만들기[4][5]</title><link>https://www.clien.net/service/board/lecture/19310370</link><description>
+ 
+ 
+  &lt;p&gt;이번에 AI랑 작업하면서 제가 제일 많이 친 말은 아마 “ㄱㄱ”일 겁니다.&lt;/p&gt;
+  &lt;p&gt;AI가 제일 많이 한 말이요?&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;“모터 2핀을 빼 주세요.”&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;저희 집 현관 중문은 투야 지그비 커튼 모터로 여닫습니다. ESP32에 센서를 물려 사람이 오면 열리게 했는데, 이게 가끔 혼자 열립니다.&lt;/p&gt;
+  &lt;p&gt;사람이 없으면 다시 닫아 주는 자동화까지 만들어 놓고 ‘열기’ 명령을 어디서 보냈나 한참 찾았습니다. 그런데 말입니다.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;다 닫힌 문에 ‘닫기’만 몇 번 더 보내도 가끔 20%쯤 도로 열립니다.&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;어쩔 땐 한 2%쯤 덜 닫혀서 틈이 남고요. 집에 있는 비슷한 모델들은 멀쩡하고요.&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;img alt="ds82-label.png" class="fr-dii full" data-file-sn="15887609" data-gif="false" data-img-height="2184" data-img-width="1782" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887609/92bf969d8821e.png?scale=width:740"/&gt;&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;span style="font-size: 13px;"&gt;말썽을 부린 DS82입니다. 2020년 생산분인데 아마 초기형인가 봅니다.&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;센서 오탐도 따로 있었습니다. 그래도 닫으랬으면 일단 닫혀 있어야 하잖아요. ㅎㅎ&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;딱 한 줄만 고치면 될 줄 알았습니다&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;‘이미 닫혀 있으면 무시.’&lt;/p&gt;
+  &lt;p&gt;순정 펌웨어를 빼내서 &lt;a href="https://github.com/NationalSecurityAgency/ghidra" ori-url="https://github.com/NationalSecurityAgency/ghidra" rel="nofollow ugc noopener noreferrer" target="_blank"&gt;기드라(Ghidra)&lt;/a&gt; 같은 역분석 툴로 ‘닫기’ 부분을 찾아볼 생각이었습니다. ST-LINK를 사서 예비 기판을 여섯 번 읽었는데 파일이 다 똑같습니다.&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;img alt="board-bottom.jpg" class="fr-dii full" data-file-sn="15887530" data-gif="false" data-img-height="960" data-img-width="1280" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887530/928a440f820da.jpg?scale=width:740"/&gt; &lt;img alt="stlink-swim.jpg" class="fr-dii full" data-file-sn="15887531" data-gif="false" data-img-height="960" data-img-width="1280" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887531/929b92d512611.jpg?scale=width:740"/&gt;&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;span style="font-size: 13px;"&gt;기판 뒷면에 친절하게 연결할 곳까지 적혀 있길래 이때만 해도 쉬울 줄 알았습니다.&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;열어 보니 파일 안에도 처음부터 끝까지 같은 숫자만 줄줄이… 칩에 &lt;a href="https://www.st.com/resource/en/programming_manual/cd00191343-how-to-program-stm8s-and-stm8a-flash-program-memory-and-data-eeprom-stmicroelectronics.pdf#page=14" ori-url="https://www.st.com/resource/en/programming_manual/cd00191343-how-to-program-stm8s-and-stm8a-flash-program-memory-and-data-eeprom-stmicroelectronics.pdf#page=14" rel="nofollow ugc noopener noreferrer" target="_blank"&gt;읽기 보호&lt;/a&gt;가 걸려 있고, 이걸 풀면 원본도 같이 지워집니다. 공개된 순정 파일도 못 구했고요.&lt;/p&gt;
+  &lt;p&gt;분석할 게 있어야 역분석을 하죠. 결국 지그비 모듈은 놔두고 모터 쪽 펌웨어를 새로 짜기로 했습니다.&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;“그래서 테스터기로 어딜 찍으라고?”&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;ChatGPT(Codex)에 기판 사진을 올렸더니 자꾸 부품 이름을 댑니다. 제가 그게 어딘지 알아야죠. 그랬더니 이런 걸 만들어 줍니다.&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;img alt="meter-guide.png" class="fr-dii full" data-file-sn="15887622" data-gif="false" data-img-height="1260" data-img-width="1260" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887622/3ba6ed8e6bdb.png?scale=width:740"/&gt;&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;span style="font-size: 13px;"&gt;제가 찍어 올린 사진으로 ChatGPT가 만들어 준 HTML 측정표입니다.&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;검은색은 여기 고정하고 빨간색으로 여길 한 번, 저길 한 번. 아래에 값을 적고 ‘결과 모으기’를 누르면 채팅창에 붙여 넣기 좋게 정리까지 해 줍니다.&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;img alt="head-wiring.jpg" class="fr-dii full" data-file-sn="15887529" data-gif="false" data-img-height="960" data-img-width="1280" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887529/928a41a62b5fb.jpg?scale=width:740"/&gt; &lt;img alt="motor.jpg" class="fr-dii full" data-file-sn="15887532" data-gif="false" data-img-height="1280" data-img-width="960" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887532/92ad899f7cd75.jpg?scale=width:740"/&gt; &lt;img alt="hall-encoder.jpg" class="fr-dii full" data-file-sn="15887545" data-gif="false" data-img-height="1280" data-img-width="960" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887545/392621d1e6b2.jpg?scale=width:740"/&gt;&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;span style="font-size: 13px;"&gt;모터 뒤에 회전 방향을 알려 주는 센서가 붙어 있습니다.&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;“오실로스코프 없는데?” 했더니 이번엔 센서 신호를 기록하는 프로그램을 짜서 기판에 올립니다. 저는 센서 쪽 축을 양쪽으로 돌리고 “완료”라고만 쳤습니다. 맥에 물려 둔 기판에서 자기가 기록을 읽어 가더군요. 이건 정말 신기했습니다.&lt;/p&gt;
+  &lt;p&gt;근데 얘가 가끔 참 멍청합니다. 모터 출력이 나오는 핀이라길래 찍어 보니 0V. 시간을 늘려 보자, 다시 찍어 보자… 한참 뒤에 보니 바로 옆 다리였습니다.&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;img alt="probing-1.jpg" class="fr-dii full" data-file-sn="15887546" data-gif="false" data-img-height="1280" data-img-width="960" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887546/928c97483ba86.jpg?scale=width:740"/&gt; &lt;img alt="mcu-u2-closeup.jpg" class="fr-dii" data-file-sn="15887533" data-gif="false" data-img-height="1280" data-img-width="549" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887533/928a493e96501.jpg?scale=width:740"/&gt; &lt;img alt="board-bottom-wired.jpg" class="fr-dii full" data-file-sn="15887544" data-gif="false" data-img-height="1280" data-img-width="960" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887544/92afd58e1497b.jpg?scale=width:740"/&gt;&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;span style="font-size: 13px;"&gt;가운데 사진에 보이는 저 다리 하나 차이로 한참을 헤맸습니다.&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;저도 할 말은 없습니다. 둘이 한참 원인을 찾다 보니 제 테스터기 접지선이 빠져 있던 적도 있거든요. ㅎㅎ&lt;/p&gt;
+  &lt;p&gt;우여곡절 끝에 펌웨어를 올렸습니다. 전원을 바로 물리면 잘 도는 모터가 기판에만 꽂으면 이럽니다.&lt;/p&gt;
+  &lt;p&gt;“모터 2핀을 빼 주세요.”&lt;br/&gt;
+    “펌웨어 업로드가 끝났습니다. 다시 연결해 주세요.”&lt;br/&gt;
+    삐.&lt;br/&gt;
+    “모터 2핀을 빼 주세요.”&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;중문을 자동화하려다가 제가 자동화됐습니다.&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;처음 테스트 코드 완성후 구동 테스트를 하는데 모터가 돌지 않아서 보호 값과, 출력을 최대로 올리라고 했지만 안전상 이유로 올리지 않더라구요. ChatGPT Astra 6.3 Max 로 변경해도 동일했습니다. 이 짓거리만 사흘째하다 도저히 안될것 같아서. 클로드에게 나머지 작업을 맡겼습니다.&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;결국 클로드한테 넘겼습니다&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;작업하던 폴더를 그대로 Claude Code로 열었습니다. 코드를 쭉 보더니 출발할 때 잠깐 전류가 치솟는 걸 과부하로 보고 전기를 끊는답니다. 거기다 회전 신호가 들어와야 출력을 더 올리게 짜 놨더군요.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;모터는 힘을 줘야 도는데, 일단 도는 걸 보여 줘야 힘을 주겠다는 겁니다.&lt;/strong&gt;&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;img alt="ad-location.jpg" class="fr-dii full" data-file-sn="15887534" data-gif="false" data-img-height="565" data-img-width="980" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887534/929b97afa41c9.jpg?scale=width:740"/&gt;&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;span style="font-size: 13px;"&gt;모터에 전류가 얼마나 흐르는지 확인하던 곳입니다.&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;클로드가 출발할 때와 돌다가 걸렸을 때를 구분해서 다시 짜니 드디어 양쪽 다 시원하게 돕니다. 사흘 만에요.&lt;/p&gt;
+  &lt;p&gt;클로드랑 마저 완성한 녀석은 레일 양 끝을 알아서 찾습니다. 손으로 살짝 밀어 주면 그 방향으로 마저 가고요. 기존 지그비로 여닫고 얼마나 열렸는지도 봅니다.&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;img alt="head-bottom-led-button.jpg" class="fr-dii full" data-file-sn="15887535" data-gif="false" data-img-height="960" data-img-width="1280" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887535/3901825c1606.jpg?scale=width:740"/&gt;&lt;/p&gt;
+  &lt;p style="text-align: center;"&gt;&lt;span style="font-size: 13px;"&gt;원래 달려 있던 버튼으로 방향도 바꾸고 페어링도 하게 했습니다.&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;그렇게 모터 한 번 돌리겠다고 고생했는데 정작 제일 반가웠던 건 &lt;strong&gt;모터가 안 돌았을 때&lt;/strong&gt;입니다.&lt;/p&gt;
+  &lt;p&gt;시험 레일에서 다 닫힌 뒤 ‘닫기’를 두 번 더 보냈습니다. 조용합니다. 지그비로 봐도 그대로 0%. 이거 하나 하려고 시작한 일이었죠. ㅎㅎ&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;그럼 처음부터 클로드로 했으면 됐을까요?&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;저도 잠깐 그 생각을 했습니다. 근데 ChatGPT한테는 기판 사진 몇 장 줬습니다. 클로드한테는 저희 둘이 사흘 동안 삽질한 소스와 측정 기록을 통째로 줬고요.&lt;/p&gt;
+  &lt;p&gt;ChatGPT는 막막했던 일을 테스터기 하나로 제가 해 볼 만한 일로 쪼개 주는 게 참 좋았습니다. 클로드는 그동안 한 군데씩 고친 코드를 쭉 훑고 앞뒤가 안 맞는 곳을 짚어 내는 게 빨랐고요.&lt;/p&gt;
+  &lt;p&gt;재밌는 건 클로드랑 완성한 펌웨어를 공개하기 전에 다시 ChatGPT한테 맡겼더니 이번엔 얘가 문제를 하나 더 찾았습니다. 다 멈춘 뒤엔 괜찮은데 &lt;strong&gt;딱 멈추는 순간에&lt;/strong&gt; ‘닫기’가 겹치면 표시만 0%고 모터엔 계속 힘이 들어가는 경우가 PC 모의시험에서 나왔습니다.&lt;/p&gt;
+  &lt;p&gt;처음엔 AI가 “테스트 통과”라고 하면 매번 기대를 했거든요. 이걸 먼저 물어봤어야 했습니다.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;“테스트 통과했다는 게, 그래서 모터가 돌았다는 얘기야?”&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;다음엔 처음부터 &lt;strong&gt;확인한 것, 추측한 것, 해 봤는데 안 된 것&lt;/strong&gt;을 따로 파일에 적어 달라고 하려고요. 다른 AI한테 넘기기도 쉽고, 저도 같은 데를 두 번 안 찍게요.&lt;/p&gt;
+  &lt;p&gt;그리고 “마지막으로 한 번만”은 이제 안 믿습니다. ㅎㅎ&lt;/p&gt;
+  &lt;p&gt;소스와 시험 기록&lt;br/&gt;&lt;a href="https://github.com/orosys/tuya-cutrain" ori-url="https://github.com/orosys/tuya-cutrain" rel="nofollow ugc noopener noreferrer" target="_blank"&gt;https://github.com/orosys/tuya-cutrain&lt;/a&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;em&gt;레일에서 반복 닫기를 확인한 건 v5입니다. 공개한 v12.1은 위에서 찾은 문제를 수정하고 PC에서만 시험했습니다. 내부에 AC 전원부가 있고 순정 복구나 끼임 방지를 보장할 수 없어 개인 제작기로 봐 주시면 좋겠습니다.&lt;/em&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;em&gt;&lt;strong&gt;마지막으로 위 펌웨어를 올리셔도 되는데 순정으로 되돌릴 수 없습니다.&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
+ 
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/lecture/19310370</guid><pubDate>Fri, 18 Dec 2026 12:53:53 GMT</pubDate></item><item><title>요즘 국장이 좀 차분해진 느낌입니다[10][0]</title><link>https://www.clien.net/service/board/park/19310764</link><description>
  
  
   &lt;p&gt;요 몇일 마이크론 떡상 할 때 불나방처럼 따라 붙을 줄 알았는데&lt;/p&gt;
@@ -12,7 +79,7 @@
   &lt;p&gt;정청래 의원한테 탄핵은 그냥 단합용 수단인가 보네요&lt;/p&gt;
   &lt;p&gt;나름 큰 그림이나 명분이 있는 줄 알았더니 탄핵 무게를 너무 가볍게 보시는 거 아닌가 싶습니다.&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310756</guid><pubDate>Sat, 19 Dec 2026 00:08:00 GMT</pubDate></item><item><title>이번 정권이 하나는 확실히 했군요[26][3]</title><link>https://www.clien.net/service/board/park/19310770</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310756</guid><pubDate>Sat, 19 Dec 2026 00:08:00 GMT</pubDate></item><item><title>이번 정권이 하나는 확실히 했군요[33][3]</title><link>https://www.clien.net/service/board/park/19310770</link><description>
  
  
   &lt;p&gt;2030 남녀 통합 하나는 확실히 해줬네요.&lt;/p&gt;
@@ -29,7 +96,7 @@
  
   &lt;p&gt;아니 이 실적으로도 월가는 만족못하는건가요 ㄷㄷㄷ&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310749</guid><pubDate>Fri, 18 Dec 2026 23:57:10 GMT</pubDate></item><item><title>민주당이 20~30대 남성들에게 배척당한 이유는..[33][8]</title><link>https://www.clien.net/service/board/park/19310763</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310749</guid><pubDate>Fri, 18 Dec 2026 23:57:10 GMT</pubDate></item><item><title>민주당이 20~30대 남성들에게 배척당한 이유는..[33][10]</title><link>https://www.clien.net/service/board/park/19310763</link><description>
  
  
   &lt;p&gt;우경화? 세뇌 때문에? 그들을 너무 바보로 아는 겁니다.&lt;/p&gt;
@@ -40,7 +107,7 @@
   &lt;p&gt;자연스럽게 배척하게 된 것 뿐입니다.&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310763</guid><pubDate>Sat, 19 Dec 2026 00:32:37 GMT</pubDate></item><item><title>왜 청년층과 4050이 다른가 생각해봤어요[24][4]</title><link>https://www.clien.net/service/board/park/19310759</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310763</guid><pubDate>Sat, 19 Dec 2026 00:32:37 GMT</pubDate></item><item><title>왜 청년층과 4050이 다른가 생각해봤어요[24][5]</title><link>https://www.clien.net/service/board/park/19310759</link><description>
  
  
   &lt;p&gt;제가 2030을 대변하는건 절대 아닙니다&lt;/p&gt;
@@ -95,7 +162,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310759</guid><pubDate>Sat, 19 Dec 2026 00:21:07 GMT</pubDate></item><item><title>IQ 54 남성에 현역 판정' 병무청 '진심으로 사과‥시스템 개선'[15][7]</title><link>https://www.clien.net/service/board/park/19310751</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310759</guid><pubDate>Sat, 19 Dec 2026 00:21:07 GMT</pubDate></item><item><title>IQ 54 남성에 현역 판정' 병무청 '진심으로 사과‥시스템 개선'[15][8]</title><link>https://www.clien.net/service/board/park/19310751</link><description>
  
  
   &lt;p&gt;&lt;/p&gt;
@@ -212,7 +279,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310741</guid><pubDate>Fri, 18 Dec 2026 23:43:47 GMT</pubDate></item><item><title>민생지원금 자꾸 뿌리지말라고 하면 하는소리가[10][11]</title><link>https://www.clien.net/service/board/park/19310739</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310741</guid><pubDate>Fri, 18 Dec 2026 23:43:47 GMT</pubDate></item><item><title>민생지원금 자꾸 뿌리지말라고 하면 하는소리가[12][12]</title><link>https://www.clien.net/service/board/park/19310739</link><description>
  
  
   &lt;p&gt;그럼 니들은 받지마 안받으면 되잖아?&lt;/p&gt;
@@ -259,7 +326,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;부디 하쿠나마타타 이기를 바랍니다.&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310729</guid><pubDate>Fri, 18 Dec 2026 23:15:13 GMT</pubDate></item><item><title>지금 4~50대는 이번 사태로 충격먹었죠[25][2]</title><link>https://www.clien.net/service/board/park/19310719</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310729</guid><pubDate>Fri, 18 Dec 2026 23:15:13 GMT</pubDate></item><item><title>지금 4~50대는 이번 사태로 충격먹었죠[26][3]</title><link>https://www.clien.net/service/board/park/19310719</link><description>
  
  
   &lt;p&gt;잘해봐야 조카 또는 자녀 나이의 아이들이 &lt;/p&gt;
@@ -300,7 +367,7 @@
   &lt;p&gt;&lt;img alt="GYH2024041100020004402_P2.jpg" class="fr-dib fr-fil" data-file-sn="15888112" data-gif="false" data-img-height="640" data-img-width="499" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15888112/94fd38bc084bc.jpg?scale=width:740"/&gt;&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310714</guid><pubDate>Fri, 18 Dec 2026 22:56:33 GMT</pubDate></item><item><title>여기 예산 자랑하러 왔나!'‥호남 민심마저 '흔들'[3][6]</title><link>https://www.clien.net/service/board/park/19310679</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310714</guid><pubDate>Fri, 18 Dec 2026 22:56:33 GMT</pubDate></item><item><title>여기 예산 자랑하러 왔나!'‥호남 민심마저 '흔들'[3][7]</title><link>https://www.clien.net/service/board/park/19310679</link><description>
  
  
   &lt;p&gt;&lt;a href="https://n.news.naver.com/mnews/ranking/article/214/0001543131" rel="nofollow ugc noopener noreferrer" target="_blank"&gt;https://n.news.naver.com/mnews/ranking/article/214/0001543131&lt;/a&gt;&lt;/p&gt;
@@ -369,7 +436,7 @@
   &lt;p&gt;&lt;img alt="paste-1797600314293.png" class="fr-dib fr-fil" data-file-sn="15888105" data-gif="false" data-img-height="512" data-img-width="665" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15888105/9507cd4428b1c.png?scale=width:740"/&gt;&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310702</guid><pubDate>Fri, 18 Dec 2026 22:26:41 GMT</pubDate></item><item><title>뉴재명들 문재인은 왜 자꾸 끌고오는지 모르겠습니다.[17][7]</title><link>https://www.clien.net/service/board/park/19310694</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310702</guid><pubDate>Fri, 18 Dec 2026 22:26:41 GMT</pubDate></item><item><title>뉴재명들 문재인은 왜 자꾸 끌고오는지 모르겠습니다.[18][7]</title><link>https://www.clien.net/service/board/park/19310694</link><description>
  
  
   &lt;p&gt;정작 대학생들 사이에선 그래도 삼권분립은 안부쉈고 본인 재판걸린것도 없었다고 재평가 되고있는 실정인데요.&lt;/p&gt;
@@ -440,7 +507,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;민주당은 자정기능을 잃어버린건지...&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310690</guid><pubDate>Fri, 18 Dec 2026 22:00:08 GMT</pubDate></item><item><title>이번 조희대 탄핵 후폭풍은 과거 노무현 대통령 탄핵 후폭풍급일겁니다.[16][2]</title><link>https://www.clien.net/service/board/park/19310688</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310690</guid><pubDate>Fri, 18 Dec 2026 22:00:08 GMT</pubDate></item><item><title>이번 조희대 탄핵 후폭풍은 과거 노무현 대통령 탄핵 후폭풍급일겁니다.[17][2]</title><link>https://www.clien.net/service/board/park/19310688</link><description>
  
  
   &lt;p&gt;삼권분립이란게 뭡니까. 입법 행정 사법 저 세개의 봉우리는 각자의 영역을 침범해선 안됩니다.&lt;/p&gt;
@@ -494,7 +561,7 @@
   &lt;p&gt;&lt;img alt="paste-1797580834821.png" class="fr-dib fr-fil full" data-file-sn="15887879" data-gif="false" data-img-height="892" data-img-width="1889" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887879/93da5fef471b7.png?scale=width:740"/&gt;&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310556</guid><pubDate>Fri, 18 Dec 2026 17:11:48 GMT</pubDate></item><item><title>김어준 “고대생 전체 98% 아냐”…학생총회 의장 “그럼 국회는 대표성 있나[40][10]</title><link>https://www.clien.net/service/board/park/19310683</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310556</guid><pubDate>Fri, 18 Dec 2026 17:11:48 GMT</pubDate></item><item><title>김어준 “고대생 전체 98% 아냐”…학생총회 의장 “그럼 국회는 대표성 있나[41][11]</title><link>https://www.clien.net/service/board/park/19310683</link><description>
  
  
   &lt;p&gt;&lt;a href="https://n.news.naver.com/article/123/0002396532?sid=100" ori-url="https://n.news.naver.com/article/123/0002396532?sid=100" rel="nofollow ugc noopener noreferrer" target="_blank"&gt;김어준 “고대생 전체 98% 아냐”…학생총회 의장 “그럼 국회는 대표성 있나”&lt;/a&gt; &lt;/p&gt;
@@ -513,7 +580,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;아 진짜 제발 똥볼좀 그만 좀 찹시다. 에효&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310683</guid><pubDate>Fri, 18 Dec 2026 21:43:51 GMT</pubDate></item><item><title>뭐 솔직히 바보도 아니고 몰라서 그러겠습니까...[12][8]</title><link>https://www.clien.net/service/board/park/19310678</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310683</guid><pubDate>Fri, 18 Dec 2026 21:43:51 GMT</pubDate></item><item><title>뭐 솔직히 바보도 아니고 몰라서 그러겠습니까...[12][9]</title><link>https://www.clien.net/service/board/park/19310678</link><description>
  
  
   &lt;p&gt;부동산 등 이미 누적된 문제들로 지지율 반등은 어차피 못할거같으니까&lt;/p&gt;
@@ -538,7 +605,7 @@
   &lt;p&gt;...&lt;/p&gt;
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310671</guid><pubDate>Fri, 18 Dec 2026 21:20:56 GMT</pubDate></item><item><title>조희대 업무추진비 1억 넘게 썻다고 탄핵사유라고 하는 분들[39][18]</title><link>https://www.clien.net/service/board/park/19310665</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310671</guid><pubDate>Fri, 18 Dec 2026 21:20:56 GMT</pubDate></item><item><title>조희대 업무추진비 1억 넘게 썻다고 탄핵사유라고 하는 분들[39][19]</title><link>https://www.clien.net/service/board/park/19310665</link><description>
  
  
   &lt;p&gt;&lt;img alt="Screenshot 2026-12-18 at 21.12.55.png" class="fr-dib fr-fil full" data-file-sn="15888054" data-gif="false" data-img-height="739" data-img-width="890" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15888054/94a5e0b910b0c.png?scale=width:740"/&gt;&lt;/p&gt;
@@ -579,7 +646,7 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;참으로 처참합니다…ㅠㅠㅠㅠ&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310656</guid><pubDate>Fri, 18 Dec 2026 21:04:29 GMT</pubDate></item><item><title>조희대 같은 사람을 탄핵을 안 시키면 누굴 탄핵을 시켜야 하나요?[11][8]</title><link>https://www.clien.net/service/board/park/19310655</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310656</guid><pubDate>Fri, 18 Dec 2026 21:04:29 GMT</pubDate></item><item><title>조희대 같은 사람을 탄핵을 안 시키면 누굴 탄핵을 시켜야 하나요?[11][9]</title><link>https://www.clien.net/service/board/park/19310655</link><description>
  
  
   &lt;p&gt;조희대 탄핵에 대해 유난을 떠는 모습을 보며 정말 참 가소롭다는 생각이 듭니다.&lt;/p&gt;
@@ -700,7 +767,7 @@
   &lt;p&gt;좀 이런 저질 정치스피커에게 휘둘리지 않는 건전한 대한민국이&lt;/p&gt;
   &lt;p&gt;되길&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310643</guid><pubDate>Fri, 18 Dec 2026 20:36:55 GMT</pubDate></item><item><title>탄핵 기각시 정치적 책임 뭐 질거냐에 입꾹닫은[19][5]</title><link>https://www.clien.net/service/board/park/19310642</link><description>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310643</guid><pubDate>Fri, 18 Dec 2026 20:36:55 GMT</pubDate></item><item><title>탄핵 기각시 정치적 책임 뭐 질거냐에 입꾹닫은[20][6]</title><link>https://www.clien.net/service/board/park/19310642</link><description>
  
  
   &lt;p&gt;대학생들 긴급 좌담화 열어놓고&lt;/p&gt;
@@ -713,13 +780,4 @@
   &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
   &lt;p&gt;의원직을 걸겠다 하든가&lt;/p&gt;
  
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310642</guid><pubDate>Fri, 18 Dec 2026 20:32:10 GMT</pubDate></item><item><title>새벽 1시에 햄버거 준다고 집회 나가시는 분들 있나요??[20][1]</title><link>https://www.clien.net/service/board/park/19310640</link><description>
- 
- 
-  &lt;p&gt;궁금해서 물어봅니다요 ~ 왜 자꾸 똥볼을 차려 하나요~&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
-  &lt;p&gt;&lt;img alt="10669238573_4180795_fcdddeec073d907a476eab51dbcddfe1.png.webp" class="fr-dib fr-fil" data-file-sn="15887993" data-gif="false" data-img-height="515" data-img-width="598" data-role="attach-image" src="https://edgio.clien.net/F01/2026/12/15887993/948c176c0e6ae.webp?scale=width:740"/&gt;&lt;/p&gt;
-  &lt;p&gt;&lt;br/&gt;&lt;/p&gt;
- 
-</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310640</guid><pubDate>Fri, 18 Dec 2026 20:26:24 GMT</pubDate></item></channel></rss>
+</description><author></author><guid isPermaLink="true">https://www.clien.net/service/board/park/19310642</guid><pubDate>Fri, 18 Dec 2026 20:32:10 GMT</pubDate></item></channel></rss>
